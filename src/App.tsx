@@ -8,7 +8,7 @@ export default function App() {
   const isHome = location.pathname === '/';
 
   return (
-    <div className='font-opens flex flex-col h-full max-w-[1500px] mx-auto bg-gray-100 overflow-hidden'>
+    <div className='font-opens flex flex-col h-full max-w-[1500px] mx-auto bg-background overflow-hidden'>
         
         <Header currentPage={location.pathname}/>
 
@@ -21,28 +21,28 @@ export default function App() {
                       {/* Welcome Section */}
                       <section className='flex gap-2.5 rounded-lg'>
                           <article>
-                            <h1 className="text-3xl font-bold">Welcome back <span className='text-green-400'>User</span></h1>
+                            <h1 className="text-3xl font-bold">Welcome back <span className='text-primary'>User</span></h1>
                             <p className="text-base">Explore new courses and continue your learning journey!</p>
                           </article>
                       </section> 
 
-                      <hr  className='border-green-400 border-2'/>
+                      <hr  className='border-primary border-2'/>
 
                       {/* Overview Section */}
                       <section>
                           <h2 className='text-2xl font-semibold mb-2.5'>Overview</h2>
                           <div className='w-full flex items-center justify-between gap-5'>
-                            <div className='flex-1 rounded-md bg-white shadow-lg py-2 px-4'>
+                            <div className='flex-1 rounded-md bg-surface shadow-lg py-2 px-4'>
                               <h3 className='text-xl font-semibold mb-3'>Total course enrolled</h3>
                               <p>45</p>
                             </div>
 
-                            <div className='flex-1 rounded-md bg-white shadow-lg py-2 px-4'>
+                            <div className='flex-1 rounded-md bg-surface shadow-lg py-2 px-4'>
                               <h3 className='text-xl font-semibold mb-3'>Completed</h3>
                               <p>100%</p>
                             </div>
 
-                            <div className='flex-1 rounded-md bg-white shadow-lg py-2 px-4'>
+                            <div className='flex-1 rounded-md bg-surface shadow-lg py-2 px-4'>
                               <h3 className='text-xl font-semibold mb-3'>Score</h3>
                               <p>100</p>
                             </div>
@@ -102,8 +102,8 @@ function TodaySchedule() {
       />
       <div className='flex-1 flex flex-col justify-between'>
         {tasks.map(task => (
-          <div className='flex items-center gap-2.5 w-full bg-white shadow-2xl rounded-md pr-4'>
-              <p className='bg-green-400 py-4 px-4 rounded-l-md font-semibold text-white'>
+          <div className='flex items-center gap-2.5 w-full bg-surface shadow-2xl rounded-md pr-4'>
+              <p className='bg-primary py-4 px-4 rounded-l-md font-semibold text-white'>
                 {task.startTime}-{task.endTime}
               </p>
               <p>{task.content}</p>
@@ -153,7 +153,7 @@ function CurrentCourse() {
       />
       <div className='flex gap-2.5'>
         {currentCourses.map(course => (
-          <div key={course.id} className='bg-white relative rounded-md shadow-xl flex-1'>
+          <div key={course.id} className='bg-surface relative rounded-md shadow-xl flex-1'>
             <img className='h-1/2 w-full object-cover rounded-t-md' src={course.thumbnail} alt="thumnail" />
 
             <article className='pt-3 px-4'>
@@ -162,7 +162,7 @@ function CurrentCourse() {
               <p>Completed: {course.progress}%</p>
             </article>
 
-            <button className='absolute text-white bg-green-400 rounded-full px-2 aspect-square bottom-0 translate-y-1/2 right-2'>
+            <button className='absolute text-white bg-primary hover:bg-primary-dark rounded-full px-2 aspect-square bottom-0 translate-y-1/2 right-2'>
                 <svg  xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 24 24" >
                   <path d="M6.51 18.87c.15.09.32.13.49.13s.36-.05.51-.14l10-6c.3-.18.49-.51.49-.86s-.18-.68-.49-.86l-10-6a.99.99 0 0 0-1.01-.01c-.31.18-.51.51-.51.87v12c0 .36.19.69.51.87Z"></path>
                 </svg>
@@ -178,7 +178,7 @@ function Title({title, path} : {title: string, path: string}) {
   return (
     <div className='flex items-center justify-between'>
           <h2 className='text-2xl font-semibold mb-2.5'>{title}</h2>
-          <Link className='text-green-400 underline font-semibold text-lg' to={`/${path}`}>See more</Link>
+          <Link className='text-primary hover:text-primary-dark underline font-semibold text-lg' to={`/${path}`}>See more</Link>
     </div>
   )
 }

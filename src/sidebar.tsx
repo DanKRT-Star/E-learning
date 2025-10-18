@@ -14,7 +14,7 @@ export default function Sidebar({currentPage} : {
     ]
 
     return (
-        <div className="w-fit h-full bg-green-400">
+        <div className="w-fit h-full bg-primary">
 
             <nav className="mt-5">
                 <ul>
@@ -26,7 +26,7 @@ export default function Sidebar({currentPage} : {
                         <li
                             key={name}
                             className={`cursor-pointer flex items-center gap-3 py-4 pl-10 pr-5
-                            ${isActive ? "bg-gray-50 text-green-400" : "text-white"}`}
+                            ${isActive ? "bg-gray-50 text-primary" : "text-white"}`}
                         >
                             <Link to={path} className="flex items-center gap-3 w-full">
                             <span className="text-lg">{icon}</span>
